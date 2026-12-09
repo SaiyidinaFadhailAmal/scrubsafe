@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/*
+ * ScrubSafe — "Declassified Forensic Paper" Swiss Design System
+ * Warm archival paper surfaces, 1px hairline architectural rules,
+ * carbon ink censor bars, tactical Safety Vermilion & Forensic Stamp Green.
+ * Fonts are self-hosted via @fontsource (zero outbound network requests).
+ */
+@theme {
+  /* Archival Paper Surfaces */
+  --color-paper: #f4f2eb;
+  --color-paper-elevated: #fcfbf7;
+  --color-paper-well: #eae7dd;
+  --color-paper-hover: #ece9df;
+
+  /* Hairline Architectural Rules */
+  --color-rule: #d4d0c5;
+  --color-rule-strong: #9c9789;
+
+  /* Carbon Ink Hierarchy (WCAG AA/AAA verified) */
+  --color-ink: #141412;
+  --color-ink-secondary: #43413b;
+  --color-ink-muted: #66635a;
+
+  /* Tactical Signal Red / Safety Vermilion (High Risk & GPS Exposure) */
+  --color-signal-red: #c43018;
+  --color-signal-red-tint: #fcf0ed;
+  --color-signal-red-rule: #e8b5ab;
+
+  /* Archival Amber (Uncertain / Human Review) */
+  --color-signal-amber: #9a5706;
+  --color-signal-amber-tint: #fbf4e4;
+  --color-signal-amber-rule: #e4cb8e;
+
+  /* Forensic Verification Stamp Green (Local-Only / Verified Clean) */
+  --color-stamp-green: #0a6847;
+  --color-stamp-green-tint: #eaf6f1;
+  --color-stamp-green-rule: #9ed4be;
+
+  /* Self-Hosted Swiss Technical Typography */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    line-height: 1.5;
+  }
+
+  button:not(:disabled),
+  [role="tab"],
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle drafting-table dot grid for image redaction mat & empty specimens */
+.drafting-mat {
+  background-color: var(--color-paper-well);
+  background-image: radial-gradient(var(--color-rule-strong) 0.75px, transparent 0.75px);
+  background-size: 16px 16px;
+}
+
+/* Subtle architectural diagonal hatch for dismissed / unscanned zones */
+.hatch-warning {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(196, 48, 24, 0.06) 6px,
+    rgba(196, 48, 24, 0.06) 12px
+  );
+}
+
+/* Hairline custom scrollbars matching archival paper */
+.forensic-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule-strong) transparent;
+}
+
+.forensic-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.forensic-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.forensic-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--color-rule-strong);
+  border-radius: 0;
+}
+
+/* Forensic verification stamp aesthetic */
+.audit-stamp {
+  border: 1.5px solid var(--color-stamp-green);
+  box-shadow: inset 0 0 0 2px var(--color-paper-elevated), inset 0 0 0 3px var(--color-stamp-green-rule);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
