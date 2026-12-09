@@ -2,7 +2,9 @@
 
 **Zero-upload secret, PII, and image EXIF/GPS scrubber — running 100% inside your browser.**
 
-> **Live Demo:** https://scrubsafe-ochre.vercel.app
+> **Live Demo:** https://scrubsafe-ochre.vercel.app  
+> **Demo Video (1080p60):** https://youtu.be/tGfg3_dWVfY  
+> **Devpost Submission:** https://devpost.com/software/scrubsafe
 
 ## Problem & Target Users
 
